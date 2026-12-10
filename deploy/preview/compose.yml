@@ -66,9 +66,9 @@ services:
     command: [node, /app/gateway.mjs]
     environment:
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Required}
+      ACCESS_MODE: app-login
     volumes:
       - ${RELEASE_DIR}/deploy/gateway.mjs:/app/gateway.mjs:ro
-      - /opt/vcars-preview/review-key:/run/secrets/review-key:ro
     ports:
       - 127.0.0.1:3014:3000
     depends_on:

@@ -2,9 +2,11 @@
 
 ## Direccion y acceso
 
-La ruta elegida es `https://www.viralcoproducciones.com/vcars/`. El dominio sin `www` conserva su redireccion original. La direccion de revision completa se guarda fuera del repositorio en `~/.local/share/vcars-fixed-preview/review-link.json`. Su clave no debe aparecer en Git, registros publicos ni capturas de pruebas.
+La ruta para compartir es `https://www.viralcoproducciones.com/vcars/`. El dominio sin `www` conserva su redireccion original. Desde el 10 de diciembre de 2026 abre el inicio de sesion sin exigir un enlace especial ni una cookie de revision, incluso en un navegador nuevo. Cada navegador debe iniciar su propia sesion con usuario y contrasena.
 
-El enlace privado establece una cookie limitada a `/vcars/`, con HTTPS y HttpOnly. Despues se usa el inicio de sesion normal de VCARS. La clave del enlace no caduca al publicar nuevas versiones; la cookie del navegador dura 30 dias y se renueva abriendo el mismo enlace.
+El gateway utiliza `ACCESS_MODE=app-login`. Solo la interfaz de acceso es publica: la API sigue validando el token, los roles y la pertenencia de las ordenes y evidencias. La cookie HTTP-only de fotos autenticadas se conserva; no es la antigua cookie de revision. Se mantienen HTTPS, restricciones de origen para escrituras, no-cache, noindex y aislamiento de las otras rutas de Viralco.
+
+Los antiguos enlaces `/vcars/acceso/...` redirigen a la URL normal sin crear cookies especiales. La direccion compartible se guarda en `~/.local/share/vcars-fixed-preview/review-link.json`. La clave anterior se conserva fuera de Git para permitir restaurar una version anterior, pero no es necesaria para navegar. El modo `review-link` del gateway sigue disponible, con clave obligatoria, solo como alternativa explicita de despliegue; no reactivarlo para resolver un problema de navegador. Las contrasenas de prueba deben reemplazarse por contrasenas fuertes antes de compartir cuentas.
 
 ## Publicar cambios
 

@@ -75,6 +75,6 @@ const nextTree = jsonApi(`repos/${repo}/git/trees`, { base_tree: tree, tree: ent
 const commit = jsonApi(`repos/${repo}/git/commits`, { message: '[publish-preview] Publish validated isolated VCARS update', tree: nextTree.sha, parents: [base] });
 execFileSync('gh', ['api', `repos/${repo}/git/refs/heads/${branch}`, '--method', 'PATCH', '--input', '-'], { input: JSON.stringify({ sha: commit.sha, force: false }), stdio: ['pipe', 'ignore', 'inherit'] });
 fs.writeFileSync(path.join(stateDir, 'last-publish.json'), JSON.stringify({ ...manifest, commit: commit.sha, work }), { mode: 0o600 });
-fs.writeFileSync(path.join(stateDir, 'review-link.json'), JSON.stringify({ url: `${config.origin}/vcars/acceso/${config.accessKey}`, origin: config.origin }), { mode: 0o600 });
+fs.writeFileSync(path.join(stateDir, 'review-link.json'), JSON.stringify({ url: `${config.origin}/vcars/`, origin: config.origin }), { mode: 0o600 });
 console.log('Deployment submitted:', release, 'commit', commit.sha);
 console.log('Wait for VCARS Fixed Preview to succeed before sharing the saved review link.');
